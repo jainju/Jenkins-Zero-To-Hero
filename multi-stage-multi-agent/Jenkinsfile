@@ -7,9 +7,28 @@ pipeline {
       steps {
         sh 'mvn --version'
         sh 'mvn clean compile'
-        
+
+      }
+    }
+
+    stage('Test'){
+      steps {
+        sh 'mvn test'
+      }
+    }
+
+    stage('Package'){
+      steps {
+        sh 'mvn package -DskipTests'
+      }
+    }
+
+    stage('Run'){
+      steps{
+        sh 'java -cp target/hello-world-1.0-SNAPSHOT.jar com.example.App'
       }
     }
 }
+
 
 }
